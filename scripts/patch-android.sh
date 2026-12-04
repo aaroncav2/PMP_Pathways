@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 set -euo pipefail
-sed -i "s/minSdkVersion = [0-9]*/minSdkVersion = 24/" android/variables.gradle
 APP_ID=$(node -p "require('./www/admob.config.json').appId")
 MANIFEST=android/app/src/main/AndroidManifest.xml
 if ! grep -q "gms.ads.APPLICATION_ID" "$MANIFEST"; then
@@ -9,7 +8,7 @@ fi
 # version (Play requires versionCode to increase each upload)
 VC=${VERSION_CODE:-1}
 sed -i "s/versionCode [0-9]*/versionCode $VC/" android/app/build.gradle
-sed -i "s/versionName \"[^\"]*\"/versionName \"1.0.$VC\"/" android/app/build.gradle
+sed -i "s/versionName \"[^\"]*\"/versionName \"2.0.$VC\"/" android/app/build.gradle
 # release signing from env (only if keystore provided)
 if [ -n "${KEYSTORE_PATH:-}" ]; then
 cat >> android/app/build.gradle <<GRADLE
