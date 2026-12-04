@@ -17,6 +17,8 @@ jobs:
         run: npm install
       - name: Add Android platform
         run: npx cap add android
+      - name: Generate Android app icons
+        run: npx --yes @capacitor/assets generate --android --iconBackgroundColor '#11243b' --iconBackgroundColorDark '#11243b' --splashBackgroundColor '#11243b' --splashBackgroundColorDark '#11243b'
       - name: Prepare signing key (optional)
         env:
           KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
