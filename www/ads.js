@@ -43,10 +43,13 @@
     AdMob.addListener('interstitialAdFailedToLoad', function () { ready = false; setTimeout(prepare, 60000); });
     prepare();
 
-    var BREAKS = { newTop: 1, playAgain: 1, reviewClose: 1 };   // New game / Play another game / close study cards
+    // Natural breaks in the updated PMP Pathways UI (data-action="reset" / "finish-close")
+    var BREAK_ACTIONS = { reset: 1, 'finish-close': 1 };
     document.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('button');
-      if (!b || !BREAKS[b.id]) return;
+      if (!b) return;
+      var action = b.dataset && b.dataset.action;
+      if (!action || !BREAK_ACTIONS[action]) return;
       if (ready && Date.now() - lastShown > cooldown) {
         setTimeout(function () { AdMob.showInterstitial().catch(function () {}); }, 400);
       }
